@@ -624,3 +624,50 @@ body.concierge-open .concierge-fab, body.hero-in-view .concierge-fab { opacity: 
 	*, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 	.reveal { opacity: 1; transform: none; }
 }
+
+/* ---------------------------------------------------------------------------
+ * Books & shop
+ * ------------------------------------------------------------------------- */
+.book-grid { align-items: start; }
+.book-card { display: flex; flex-direction: column; }
+.book-card__cover { display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--surface); box-shadow: 0 24px 50px -28px #000, 0 0 0 1px var(--line); transition: transform .6s var(--ease), box-shadow .6s var(--ease); }
+.book-card__img { width: 100%; height: 100%; object-fit: cover; }
+.book-card:hover .book-card__cover { transform: translateY(-6px); box-shadow: 0 34px 60px -26px #000, 0 0 0 1px var(--gold); }
+.book-card__body { padding-top: 16px; display: flex; flex-direction: column; flex: 1; }
+.book-card__ar { font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif; font-size: 18px; color: var(--gold-2); margin: 0 0 2px; text-align: right; }
+.book-card__title { font-size: 22px; line-height: 1.15; margin: 0 0 4px; }
+.book-card__title a { text-decoration: none; }
+.book-card__author { font-style: italic; color: var(--muted); margin: 0 0 12px; }
+.book-card__foot { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .06em; }
+.book-card__formats { color: var(--muted); text-transform: uppercase; }
+.book-card__price { color: var(--text); }
+
+.book.artwork { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.book__cover { display: block; max-width: 460px; margin-inline: auto; box-shadow: 0 40px 80px -30px #000, 0 0 0 1px var(--line); cursor: zoom-in; }
+.book__cover img { width: 100%; height: auto; display: block; }
+.book__ar { font-family: "Noto Naskh Arabic", "Amiri", "Traditional Arabic", serif; font-size: clamp(26px, 3vw, 36px); color: var(--gold-2); margin: 0; }
+
+.buybox { margin-top: 28px; border: 1px solid var(--line-2); background: var(--surface); padding: 8px 22px 18px; scroll-margin-top: calc(var(--header-h) + 24px); }
+.buybox__row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.buybox__format { display: block; font-size: 20px; }
+.buybox__hint { display: block; font-size: 14px; color: var(--muted); }
+.buybox__price { font-family: var(--mono); font-size: 15px; letter-spacing: .04em; }
+.buybox__pay { margin: 16px 0 6px; font-size: 14px; color: var(--muted); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.buybox__legal { margin: 0; font-size: 13px; color: var(--muted); }
+.buybox__note { margin: 12px 0 4px; padding: 12px 14px; border-left: 2px solid var(--gold); background: rgba(201, 164, 92, .08); font-size: 15px; }
+.buybox__note--error { border-color: #c8553d; background: rgba(200, 85, 61, .1); }
+.pay-marks { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.pay-marks span { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 4px; color: var(--text); }
+@media (max-width: 960px) { .book.artwork { grid-template-columns: 1fr; } .book .artwork__media { position: static; } .book__cover { max-width: 340px; } }
+@media (max-width: 480px) { .buybox__row { grid-template-columns: 1fr auto; } .buybox__row form, .buybox__row > .btn { grid-column: 1 / -1; } .buybox__row .btn { width: 100%; } }
+
+.site-footer__legal { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: 13px; }
+.site-footer__legal a { text-decoration: none; color: var(--muted); }
+.site-footer__legal a:hover { color: var(--gold-2); }
+.company-card { margin-top: 32px; padding: 20px 22px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; }
+.company-card p { margin: 0 0 4px; }
+.company-card strong { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+.prose--legal { max-width: 780px; }
+.prose--legal h2 { font-size: 28px; margin-top: 40px; }
+.site-nav__list a { white-space: nowrap; }
+@media (min-width: 961px) and (max-width: 1140px) { .site-nav__list a { padding-inline: 9px; } .site-nav__list a::after { left: 9px; right: 9px; } }
