@@ -661,6 +661,18 @@ body.concierge-open .concierge-fab, body.hero-in-view .concierge-fab { opacity: 
 .buybox__note { margin: 12px 0 4px; padding: 12px 14px; border-left: 2px solid var(--gold); background: rgba(201, 164, 92, .08); font-size: 15px; }
 .buybox__note--error { border-color: #c8553d; background: rgba(200, 85, 61, .1); }
 .pay-marks { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.buybox__details > summary { list-style: none; cursor: pointer; }
+.buybox__details > summary::-webkit-details-marker { display: none; }
+.buybox__details[open] { grid-column: 1 / -1; }
+.buybox__details[open] > summary { display: none; }
+.buybox__form { display: grid; gap: 12px; margin-top: 4px; }
+.buybox__form p { margin: 0; }
+.buybox__form label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.buybox__form > *, .buybox__pair > * { min-width: 0; }
+.buybox__form input { box-sizing: border-box; min-width: 0; width: 100%; padding: 11px 12px; background: var(--bg); border: 1px solid var(--line-2); color: var(--text); font: inherit; font-size: 16px; }
+.buybox__form input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+.buybox__pair { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.buybox__form .btn { justify-self: start; white-space: normal; text-align: center; }
 .pay-marks span { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; padding: 4px 8px; border: 1px solid var(--line-2); border-radius: 4px; color: var(--text); }
 @media (max-width: 960px) { .book.artwork { grid-template-columns: 1fr; } .book .artwork__media { position: static; } .book__cover { max-width: 340px; } }
 @media (max-width: 480px) { .buybox__row { grid-template-columns: 1fr auto; } .buybox__row form, .buybox__row > .btn { grid-column: 1 / -1; } .buybox__row .btn { width: 100%; } }
